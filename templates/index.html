@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduSocial Tech | Gestão de Bolsas</title>
+    
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <a href="/" class="logo">EduSocial <span>Tech</span></a>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Auditoria Social e Isenção Técnica para IES.</h1>
+                <p>Otimize o trâmite de documentos e garanta pareceres rigorosos para seus processos de bolsas de estudo.</p>
+                <div class="alert-box">
+                    <strong>Diferencial:</strong> Pareceres assinados por assistentes sociais registrados, prontos para auditorias do MEC.
+                </div>
+            </div>
+
+            <div class="form-card">
+                <h2>Agendar Proposta</h2>
+                <p class="form-subtitle">Preencha para receber nosso escopo técnico.</p>
+                
+                <form action="/processa" method="POST">
+                    <div class="input-group">
+                        <label>Instituição de Ensino</label>
+                        <input type="text" name="instituicao" placeholder="Ex: Faculdade Dom Bosco" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Responsável / Cargo</label>
+                        <input type="text" name="responsavel" placeholder="Seu nome completo" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>E-mail Corporativo</label>
+                        <input type="email" name="email" placeholder="nome@instituicao.edu.br" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>WhatsApp</label>
+                        <input type="tel" name="whatsapp" placeholder="(00) 00000-0000" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Estimativa de Bolsas/Ano</label>
+                        <select name="demanda" required>
+                            <option value="" disabled selected>Selecione...</option>
+                            <option value="pequeno">Até 100</option>
+                            <option value="medio">100 a 500</option>
+                            <option value="grande">Acima de 500</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn-submit">Enviar para Análise</button>
+                </form>
+            </div>
+        </section>
+
+        <section class="features">
+            <div class="feature-item">
+                <h3>🔍 Compliance</h3>
+                <p>Documentação verificada ponto a ponto para evitar fraudes.</p>
+            </div>
+            <div class="feature-item">
+                <h3>⚖️ Isenção</h3>
+                <p>Análise externa que remove conflitos de interesse internos.</p>
+            </div>
+            <div class="feature-item">
+                <h3>📄 Prontuário Digital</h3>
+                <p>Histórico completo de cada aluno para auditorias futuras.</p>
+            </div>
+        </section>
+    </main>
+
+</body>
+</html>
