@@ -1,85 +1,64 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EduSocial Tech | Gestão de Bolsas</title>
-    
+    <title>Página Inicial - Social Leads</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
-
     <header>
-        <div class="container">
-            <a href="/" class="logo">EduSocial <span>Tech</span></a>
-        </div>
+        <nav>
+            <a href="/" class="logo">📱 Social Leads</a>
+            <ul>
+                <li><a href="/">Início</a></li>
+                <li><a href="/contato">Contato</a></li>
+                <li><a href="/servicos">Universidades</a></li>
+            </ul>
+        </nav>
     </header>
 
     <main class="container">
         <section class="hero">
-            <div class="hero-content">
-                <h1>Auditoria Social e Isenção Técnica para IES.</h1>
-                <p>Otimize o trâmite de documentos e garanta pareceres rigorosos para seus processos de bolsas de estudo.</p>
-                <div class="alert-box">
-                    <strong>Diferencial:</strong> Pareceres assinados por assistentes sociais registrados, prontos para auditorias do MEC.
+            <h1>Bem-vindo ao Social Leads</h1>
+            <p>Plataforma inteligente para captura e gerenciamento de leads</p>
+            <a href="/contato" class="btn btn-primary">Entre em Contato</a>
+        </section>
+
+        <section style="margin: 40px 0;">
+            <h2 style="color: var(--primary-color); margin-bottom: 24px;">Nossos Serviços</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px;">
+                <div class="card">
+                    <h3>📧 Captura de Leads</h3>
+                    <p>Sistema automático para capturar informações de clientes em potencial através de formulários inteligentes.</p>
                 </div>
-            </div>
-
-            <div class="form-card">
-                <h2>Agendar Proposta</h2>
-                <p class="form-subtitle">Preencha para receber nosso escopo técnico.</p>
-                
-                <form action="/processa" method="POST">
-                    <div class="input-group">
-                        <label>Instituição de Ensino</label>
-                        <input type="text" name="instituicao" placeholder="Ex: Faculdade Dom Bosco" required>
-                    </div>
-
-                    <div class="input-group">
-                        <label>Responsável / Cargo</label>
-                        <input type="text" name="responsavel" placeholder="Seu nome completo" required>
-                    </div>
-
-                    <div class="input-group">
-                        <label>E-mail Corporativo</label>
-                        <input type="email" name="email" placeholder="nome@instituicao.edu.br" required>
-                    </div>
-
-                    <div class="input-group">
-                        <label>WhatsApp</label>
-                        <input type="tel" name="whatsapp" placeholder="(00) 00000-0000" required>
-                    </div>
-
-                    <div class="input-group">
-                        <label>Estimativa de Bolsas/Ano</label>
-                        <select name="demanda" required>
-                            <option value="" disabled selected>Selecione...</option>
-                            <option value="pequeno">Até 100</option>
-                            <option value="medio">100 a 500</option>
-                            <option value="grande">Acima de 500</option>
-                        </select>
-                    </div>
-
-                    <button type="submit" class="btn-submit">Enviar para Análise</button>
-                </form>
+                <div class="card">
+                    <h3>🎓 Gerenciamento de Universidades</h3>
+                    <p>Organize e gerencie informações de instituições educacionais de forma centralizada.</p>
+                </div>
+                <div class="card">
+                    <h3>📊 Análise de Dados</h3>
+                    <p>Analise tendências e métricas importantes para o crescimento do seu negócio.</p>
+                </div>
             </div>
         </section>
 
-        <section class="features">
-            <div class="feature-item">
-                <h3>🔍 Compliance</h3>
-                <p>Documentação verificada ponto a ponto para evitar fraudes.</p>
-            </div>
-            <div class="feature-item">
-                <h3>⚖️ Isenção</h3>
-                <p>Análise externa que remove conflitos de interesse internos.</p>
-            </div>
-            <div class="feature-item">
-                <h3>📄 Prontuário Digital</h3>
-                <p>Histórico completo de cada aluno para auditorias futuras.</p>
-            </div>
+        <section style="background: var(--light-bg); padding: var(--spacing); border-radius: 8px; margin-top: 40px;">
+            <h2 style="color: var(--primary-color); margin-bottom: 16px;">Por que escolher a gente?</h2>
+            <ul style="list-style: none; padding: 0;">
+                <li style="padding: 8px 0;">✅ Sistema robusto e confiável</li>
+                <li style="padding: 8px 0;">✅ Interface intuitiva e fácil de usar</li>
+                <li style="padding: 8px 0;">✅ Suporte ao cliente 24/7</li>
+                <li style="padding: 8px 0;">✅ Integração com múltiplas plataformas</li>
+                <li style="padding: 8px 0;">✅ Dados seguros e criptografados</li>
+            </ul>
         </section>
     </main>
 
+    <footer>
+        <p>&copy; 2026 Social Leads. Todos os direitos reservados.</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
 </body>
 </html>

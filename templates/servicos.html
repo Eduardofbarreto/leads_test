@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solicitar Serviços - Social Leads</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">📱 Social Leads</div>
+            <ul>
+                <li><a href="/">Início</a></li>
+                <li><a href="/contato">Contato</a></li>
+                <li><a href="/servicos">Solicitar Serviços</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <h1>Gerenciamento de Demandas Acadêmicas</h1>
+            <p>Portal para cadastro de faculdades e solicitação de análise de bolsas de estudo.</p>
+        </section>
+
+        <div style="display: grid; grid-template-columns: 1fr 1.5fr; gap: 30px; margin-top: 40px;">
+            
+            <div class="card">
+                <h2>Nova Solicitação</h2>
+                <div id="feedback"></div> <form id="formSolicitacao">
+                    <div class="form-group">
+                        <label for="nome">Nome do Responsável *</label>
+                        <input type="text" id="nome" required placeholder="Seu nome completo">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cargo">Setor / Cargo *</label>
+                        <input type="text" id="cargo" required placeholder="Ex: Coordenador de Bolsas">
+                    </div>
+
+                    <div style="display: flex; gap: 15px;">
+                        <div class="form-group" style="flex: 1;">
+                            <label for="uf">UF *</label>
+                            <select id="uf" required>
+                                <option value="">UF</option>
+                                <option value="AC">AC</option><option value="AL">AL</option>
+                                <option value="AP">AP</option><option value="AM">AM</option>
+                                <option value="BA">BA</option><option value="CE">CE</option>
+                                <option value="DF">DF</option><option value="ES">ES</option>
+                                <option value="GO">GO</option><option value="MA">MA</option>
+                                <option value="MT">MT</option><option value="MS">MS</option>
+                                <option value="MG">MG</option><option value="PA">PA</option>
+                                <option value="PB">PB</option><option value="PR">PR</option>
+                                <option value="PE">PE</option><option value="PI">PI</option>
+                                <option value="RJ">RJ</option><option value="RN">RN</option>
+                                <option value="RS">RS</option><option value="RO">RO</option>
+                                <option value="RR">RR</option><option value="SC">SC</option>
+                                <option value="SP">SP</option><option value="SE">SE</option>
+                                <option value="TO">TO</option>
+                            </select>
+                        </div>
+                        <div class="form-group" style="flex: 2;">
+                            <label for="cidade">Cidade *</label>
+                            <select id="cidade" required disabled>
+                                <option value="">Selecione o estado</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="faculdade">Nome da Faculdade *</label>
+                        <input type="text" id="faculdade" required placeholder="Ex: Universidade Federal X">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="whatsapp">WhatsApp / Telefone</label>
+                        <input type="text" id="whatsapp" placeholder="(00) 00000-0000">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="qtd_bolsas">Qtd. Média de Bolsas</label>
+                        <input type="number" id="qtd_bolsas" placeholder="Ex: 25">
+                    </div>
+
+                    <button type="submit" class="btn btn-success" style="width: 100%; padding: 12px;">
+                        Cadastrar Solicitação
+                    </button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h2>Instituições em Análise</h2>
+                <div style="overflow-x: auto;">
+                    <table id="tabelaFaculdades">
+                        <thead>
+                            <tr>
+                                <th>Faculdade</th>
+                                <th>Local</th>
+                                <th>Responsável</th>
+                                <th>Bolsas</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td colspan="4" style="text-align: center; padding: 20px; color: #777;">
+                                    Carregando dados do servidor...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Social Leads - Assistência Social Profissional</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

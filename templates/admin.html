@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Painel Administrativo - Social Leads</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="admin-body">
+    <header>
+        <nav>
+            <div class="logo">🔐 Painel Administrativo</div>
+            <ul>
+                <li><a href="/">Sair</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container-admin" style="padding: 20px;">
+        <h2>Bem-vinda, Assistente Social</h2>
+        
+        <div class="card">
+            <h3>Universidades que solicitaram serviços</h3>
+            <table border="1" style="width: 100%; border-collapse: collapse;">
+                <thead>
+                    <tr style="background: #f4f4f4;">
+                        <th>Data</th>
+                        <th>Faculdade</th>
+                        <th>Responsável</th>
+                        <th>Localização</th>
+                        <th>Bolsas</th>
+                        <th>WhatsApp</th>
+                    </tr>
+                </thead>
+                <tbody id="listaSolicitacoes">
+                    </tbody>
+            </table>
+        </div>
+
+        <div class="card" style="margin-top: 30px;">
+            <h3>Mensagens de Contato Direto</h3>
+            <div id="listaMensagens">
+                </div>
+        </div>
+    </main>
+
+    <script>
+        // Função para carregar os dados assim que a página abrir
+        fetch('/api/admin/dados')
+            .then(res => res.json())
+            .then(data => {
+                if(data.status === 'sucesso') {
+                    // Preencher Solicitações
+                    const solTab = document.getElementById('listaSolicitacoes');
+                    solTab.innerHTML = data.solicitacoes.map(s => `
+                        <tr>
+                            <td>${new Date(s.data_cadastro).toLocaleDateString()}</td>
+                            <td>${s.faculdade_nome}</td>
+                            <td>${s.nome_solicitante} (${s.cargo})</td>
+                            <td>${s.cidade} - ${s.uf}</td>
+                            <td>${s.estimativa_bolsas}</td>
+                            <td><a href="https://wa.me/${s.whatsapp}" target="_blank">Conversar</a></td>
+                        </tr>
+                    `).join('');
+
+                    // Preencher Mensagens
+                    const msgCont = document.getElementById('listaMensagens');
+                    msgCont.innerHTML = data.mensagens.map(m => `
+                        <div style="border-bottom: 1px solid #eee; padding: 10px 0;">
+                            <strong>${m.nome}</strong> (${m.email}) em ${new Date(m.data_envio).toLocaleString()}:<br>
+                            <em>"${m.mensagem}"</em>
+                        </div>
+                    `).join('');
+                }
+            });
+    </script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulário de Contato - Social Leads</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="/" class="logo">📱 Social Leads</a>
+            <ul>
+                <li><a href="/">Início</a></li>
+                <li><a href="/contato">Contato</a></li>
+                <li><a href="/servicos">Solicitar Serviços</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <h1>Entre em Contato Conosco</h1>
+            <p>Preencha o formulário abaixo para enviar uma mensagem direta à assistente social.</p>
+        </section>
+
+        <div style="max-width: 600px; margin: 40px auto;">
+            <div id="feedback-contato"></div>
+
+            <form id="formContato" class="card">
+                <div class="form-group">
+                    <label for="c_nome">Nome Completo *</label>
+                    <input type="text" id="c_nome" required placeholder="Seu nome">
+                </div>
+
+                <div class="form-group">
+                    <label for="c_email">E-mail *</label>
+                    <input type="email" id="c_email" required placeholder="seu@email.com">
+                </div>
+
+                <div class="form-group">
+                    <label for="c_mensagem">Mensagem *</label>
+                    <textarea id="c_mensagem" required rows="5" placeholder="Escreva sua mensagem aqui..."></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Enviar Mensagem</button>
+            </form>
+
+            <div class="card" style="margin-top: 24px; background: #f8f9fa;">
+                <h3>Informações Adicionais</h3>
+                <p><strong>Telefone:</strong>(00) 00000-0000</p>
+                <p><strong>E-mail:</strong> contato@socialleads.com.br</p>
+                <p><strong>Horário de Atendimento:</strong> Seg a Sex, das 09h às 18h</p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Social Leads. Todos os direitos reservados.</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
