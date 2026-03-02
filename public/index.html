@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assistência Social | Atendimento e Orientação</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">Serviço Social</div>
+            <ul>
+                <li><a href="#servicos">Serviços</a></li>
+                <li><a href="#contato" class="btn-nav">Agendar Consulta</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero container">
+            <div class="hero-content">
+                <h1>Apoio especializado para garantir seus direitos.</h1>
+                <p>Orientação profissional e humanizada em questões previdenciárias, familiares e sociais.</p>
+                <a href="#contato" class="btn-primary">Saiba mais agora</a>
+            </div>
+            <div class="hero-form" id="contato">
+                <h3>Solicite um atendimento</h3>
+                <form action="../src/controllers/processa_lead.php" method="POST">
+                    <input type="text" name="nome" placeholder="Seu nome completo" required>
+                    <input type="email" name="email" placeholder="Seu melhor e-mail" required>
+                    <input type="tel" name="whatsapp" placeholder="WhatsApp com DDD" required>
+                    <select name="assunto">
+                        <option value="">Assunto de interesse</option>
+                        <option value="previdenciario">Previdenciário (INSS)</option>
+                        <option value="familiar">Conflitos Familiares</option>
+                        <option value="beneficios">Benefícios Sociais</option>
+                    </select>
+                    <button type="submit" class="btn-submit">Enviar Solicitação</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 - Todos os direitos reservados.</p>
+    </footer>
+</body>
+</html>
