@@ -2,72 +2,92 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <title>Painel Administrativo - Social Leads</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Gestor - Cristina Raquel Lemos</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css', v='1.2') }}">
 </head>
 <body class="admin-body">
     <header>
         <nav>
-            <div class="logo">🔐 Painel Administrativo</div>
+            <a href="/" class="logo">
+                Gestão <span>Cristina Raquel Lemos</span>
+            </a>
             <ul>
-                <li><a href="/">Sair</a></li>
+                <li><a href="/" class="btn btn-secondary" style="padding: 10px 20px;">Sair do Painel</a></li>
             </ul>
         </nav>
     </header>
 
-    <main class="container-admin" style="padding: 20px;">
-        <h2>Bem-vinda, Assistente Social</h2>
-        
-        <div class="card">
-            <h3>Universidades que solicitaram serviços</h3>
-            <table border="1" style="width: 100%; border-collapse: collapse;">
-                <thead>
-                    <tr style="background: #f4f4f4;">
-                        <th>Data</th>
-                        <th>Faculdade</th>
-                        <th>Responsável</th>
-                        <th>Localização</th>
-                        <th>Bolsas</th>
-                        <th>WhatsApp</th>
-                    </tr>
-                </thead>
-                <tbody id="listaSolicitacoes">
-                    </tbody>
-            </table>
+    <main class="container" style="padding: 60px 40px;">
+        <div class="section-title" style="text-align: left; margin-bottom: 40px;">
+            <p>Bem-vinda de volta</p>
+            <h2>Painel de Controle</h2>
         </div>
-
-        <div class="card" style="margin-top: 30px;">
-            <h3>Mensagens de Contato Direto</h3>
-            <div id="listaMensagens">
+        
+        <div style="display: flex; flex-direction: column; gap: 40px;">
+            <div class="card" style="padding: 40px;">
+                <div class="section-title" style="text-align: left; margin-bottom: 30px;">
+                    <h3 style="font-size: 24px; color: var(--primary-color);">Solicitações de Atendimento</h3>
                 </div>
+                <div style="overflow-x: auto;">
+                    <style>
+                        table { width: 100%; border-collapse: collapse; }
+                        th { text-align: left; padding: 15px; border-bottom: 2px solid var(--bg-light); color: var(--primary-color); font-size: 13px; text-transform: uppercase; }
+                        td { padding: 15px; border-bottom: 1px solid var(--bg-light); font-size: 14px; color: var(--text-dark); }
+                    </style>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Data</th>
+                                <th>Solicitante</th>
+                                <th>Necessidade</th>
+                                <th>Localização</th>
+                                <th>WhatsApp</th>
+                            </tr>
+                        </thead>
+                        <tbody id="listaSolicitacoes">
+                            <!-- Injetado via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card" style="padding: 40px;">
+                <div class="section-title" style="text-align: left; margin-bottom: 30px;">
+                    <h3 style="font-size: 24px; color: var(--primary-color);">Mensagens Diretas</h3>
+                </div>
+                <div id="listaMensagens" style="display: flex; flex-direction: column; gap: 15px;">
+                    <!-- Injetado via JS -->
+                </div>
+            </div>
         </div>
     </main>
 
     <script>
-        // Função para carregar os dados assim que a página abrir
         fetch('/api/admin/dados')
             .then(res => res.json())
             .then(data => {
                 if(data.status === 'sucesso') {
-                    // Preencher Solicitações
                     const solTab = document.getElementById('listaSolicitacoes');
                     solTab.innerHTML = data.solicitacoes.map(s => `
                         <tr>
                             <td>${new Date(s.data_cadastro).toLocaleDateString()}</td>
-                            <td>${s.faculdade_nome}</td>
-                            <td>${s.nome_solicitante} (${s.cargo})</td>
+                            <td style="font-weight: 600;">${s.nome_solicitante}</td>
+                            <td>${s.cargo}</td>
                             <td>${s.cidade} - ${s.uf}</td>
-                            <td>${s.estimativa_bolsas}</td>
-                            <td><a href="https://wa.me/${s.whatsapp}" target="_blank">Conversar</a></td>
+                            <td><a href="https://wa.me/${s.whatsapp}" target="_blank" class="btn btn-secondary" style="padding: 5px 15px; font-size: 11px;">Contato</a></td>
                         </tr>
                     `).join('');
 
-                    // Preencher Mensagens
                     const msgCont = document.getElementById('listaMensagens');
                     msgCont.innerHTML = data.mensagens.map(m => `
-                        <div style="border-bottom: 1px solid #eee; padding: 10px 0;">
-                            <strong>${m.nome}</strong> (${m.email}) em ${new Date(m.data_envio).toLocaleString()}:<br>
-                            <em>"${m.mensagem}"</em>
+                        <div style="background: var(--bg-light); padding: 25px; border-radius: 15px; border-left: 5px solid var(--accent-color);">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                                <strong style="color: var(--primary-color);">${m.nome}</strong>
+                                <span style="font-size: 12px; color: var(--secondary-color);">${new Date(m.data_envio).toLocaleString()}</span>
+                            </div>
+                            <p style="font-size: 14px; color: var(--text-dark); font-style: italic;">"${m.mensagem}"</p>
+                            <p style="font-size: 12px; margin-top: 10px; color: var(--text-muted);">${m.email}</p>
                         </div>
                     `).join('');
                 }
